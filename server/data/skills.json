@@ -1,0 +1,38 @@
+[
+  {
+    "id": "skill_code_review",
+    "name": "Code Review",
+    "description": "AI-powered code review suggestions",
+    "enabled": true,
+    "orgId": "org_bulo"
+  },
+  {
+    "id": "skill_task_breakdown",
+    "name": "Task Breakdown",
+    "description": "Break down complex tasks into subtasks",
+    "enabled": true,
+    "orgId": "org_bulo"
+  },
+  {
+    "id": "skill_docs",
+    "name": "Documentation",
+    "description": "Generate documentation from code",
+    "enabled": false,
+    "orgId": "org_bulo"
+  },
+  {
+    "id": "skill_1770028780925_a346",
+    "name": "handTask",
+    "description": "it  takes input reques and performs necessary steps",
+    "enabled": true,
+    "orgId": "org_1770028695908"
+  },
+  {
+    "id": "skill_1770034473112_nvb8",
+    "name": "Ask team Data",
+    "description": "it fetches context on the ask by looking at ht repo",
+    "enabled": true,
+    "orgId": "org_1770031398731",
+    "trigger": "manual"
+  }
+]

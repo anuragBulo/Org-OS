@@ -1,0 +1,22 @@
+[
+  {
+    "id": "org_1770137396746",
+    "name": "Bulo Test 2",
+    "inviteCode": "BULOT-9826",
+    "ownerId": "user_1770030696811",
+    "members": [
+      "user_1770030696811"
+    ]
+  },
+  {
+    "id": "org_1770138442024",
+    "name": "Bulo 1",
+    "inviteCode": "BULO1-5172",
+    "ownerId": "user_1770030696811",
+    "members": [
+      "user_1770030696811",
+      "user_1770139702748",
+      "user_1770211500242"
+    ]
+  }
+]

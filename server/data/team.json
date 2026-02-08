@@ -1,0 +1,42 @@
+[
+  {
+    "id": "user_4",
+    "name": "Lisa Wang",
+    "email": "lisa@bulo.dev",
+    "role": "backend",
+    "status": "offline",
+    "orgId": "org_1770137396746"
+  },
+  {
+    "id": "agent_1",
+    "name": "AI Agent",
+    "email": "agent@bulo.dev",
+    "role": "unassigned",
+    "status": "online",
+    "orgId": "org_1770137396746"
+  },
+  {
+    "id": "user_1770030696811",
+    "name": "anurag",
+    "email": "anurag@bulo.ai",
+    "role": "backend",
+    "status": "online",
+    "orgId": "org_1770138442024"
+  },
+  {
+    "id": "user_1770139702748",
+    "name": "rahul",
+    "email": "rahul@bulo.ai",
+    "role": "remote",
+    "status": "online",
+    "orgId": "org_1770138442024"
+  },
+  {
+    "id": "user_1770211500242",
+    "name": "pawan",
+    "email": "pawan@webmaddy.com",
+    "role": "frontend",
+    "status": "online",
+    "orgId": "org_1770138442024"
+  }
+]

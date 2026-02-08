@@ -1,0 +1,300 @@
+{
+  "name": "orgos",
+  "displayName": "OrgOS",
+  "description": "Organizational coordination layer for humans and AI agents in VS Code.",
+  "version": "0.2.0",
+  "publisher": "orgos",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:orgos.tasksView",
+    "onView:orgos.authView",
+    "onView:orgos.orgView",
+    "onView:orgos.teamView",
+    "onView:orgos.skillsView",
+    "onView:orgos.myAgentView",
+    "onView:orgos.teamAgentsView"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "OrgOS",
+      "properties": {
+        "orgos.apiBaseUrl": {
+          "type": "string",
+          "default": "http://localhost:3333",
+          "description": "Base URL for the OrgOS API Server (e.g., http://localhost:3333 or https://your-api.com)"
+        },
+        "orgos.receiver.autoApproval": {
+          "type": "boolean",
+          "default": false,
+          "description": "Auto-approve context responses on this machine without a prompt."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "orgos",
+          "title": "OrgOS",
+          "icon": "assets/orgos.svg"
+        }
+      ]
+    },
+    "views": {
+      "orgos": [
+        {
+          "id": "orgos.authView",
+          "name": "Authentication"
+        },
+        {
+          "id": "orgos.orgView",
+          "name": "Organization"
+        },
+        {
+          "id": "orgos.teamView",
+          "name": "Team Members"
+        },
+        {
+          "id": "orgos.myAgentView",
+          "name": "My Agent"
+        },
+        {
+          "id": "orgos.teamAgentsView",
+          "name": "Team Agents"
+        },
+        {
+          "id": "orgos.tasksView",
+          "name": "Tasks"
+        },
+        {
+          "id": "orgos.skillsView",
+          "name": "Skills"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "orgos.tasks.create",
+        "title": "Create Task",
+        "icon": "$(add)"
+      },
+      {
+        "command": "orgos.tasks.open",
+        "title": "Open Task"
+      },
+      {
+        "command": "orgos.tasks.setStatus",
+        "title": "Set Status",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "orgos.tasks.assign",
+        "title": "Assign to Member",
+        "icon": "$(person)"
+      },
+      {
+        "command": "orgos.tasks.delete",
+        "title": "Delete Task",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "orgos.tasks.attachContext",
+        "title": "Attach Context to Task",
+        "icon": "$(link)"
+      },
+      {
+        "command": "orgos.tasks.runSkill",
+        "title": "Run Skill on Task",
+        "icon": "$(play)"
+      },
+      {
+        "command": "orgos.tasks.refresh",
+        "title": "Refresh Tasks",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "orgos.login",
+        "title": "Sign In",
+        "icon": "$(sign-in)"
+      },
+      {
+        "command": "orgos.logout",
+        "title": "Sign Out",
+        "icon": "$(sign-out)"
+      },
+      {
+        "command": "orgos.org.switch",
+        "title": "Switch Organization",
+        "icon": "$(organization)"
+      },
+      {
+        "command": "orgos.org.create",
+        "title": "Create Organization",
+        "icon": "$(plus)"
+      },
+      {
+        "command": "orgos.org.join",
+        "title": "Join Organization",
+        "icon": "$(add)"
+      },
+      {
+        "command": "orgos.skills.open",
+        "title": "Browse Skills",
+        "icon": "$(extensions)"
+      },
+      {
+        "command": "orgos.skills.create",
+        "title": "Create Skill",
+        "icon": "$(plus)"
+      },
+      {
+        "command": "orgos.skills.toggle",
+        "title": "Enable/Disable",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "orgos.skills.askContext",
+        "title": "Ask for Context (Network)",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "orgos.session.info",
+        "title": "Show Session Info",
+        "icon": "$(info)"
+      },
+      {
+        "command": "orgos.skills.refresh",
+        "title": "Refresh Skills",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "orgos.debug.invokeAgent",
+        "title": "OrgOS: Debug: Invoke Agent"
+      },
+      {
+        "command": "orgos.debug.invokeAntigravityAgent",
+        "title": "OrgOS: Debug: Invoke Antigravity Agent"
+      },
+      {
+        "command": "orgos.debug.antigravityChatPing",
+        "title": "OrgOS: Antigravity Chat Ping (Debug)"
+      },
+      {
+        "command": "orgos.receiver.start",
+        "title": "OrgOS: Receiver: Start"
+      },
+      {
+        "command": "orgos.receiver.stop",
+        "title": "OrgOS: Receiver: Stop"
+      },
+      {
+        "command": "orgos.receiver.showLogs",
+        "title": "OrgOS: Receiver: View Logs"
+      },
+      {
+        "command": "orgos.receiver.viewLastError",
+        "title": "OrgOS: Receiver: View Last Error"
+      },
+      {
+        "command": "orgos.team.refresh",
+        "title": "Refresh Team",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "orgos.tasks.create",
+          "when": "view == orgos.tasksView",
+          "group": "navigation"
+        },
+        {
+          "command": "orgos.tasks.refresh",
+          "when": "view == orgos.tasksView",
+          "group": "navigation"
+        },
+        {
+          "command": "orgos.skills.create",
+          "when": "view == orgos.skillsView",
+          "group": "navigation"
+        },
+        {
+          "command": "orgos.skills.refresh",
+          "when": "view == orgos.skillsView",
+          "group": "navigation"
+        },
+        {
+          "command": "orgos.team.refresh",
+          "when": "view == orgos.teamView",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "orgos.tasks.setStatus",
+          "when": "view == orgos.tasksView && viewItem == task",
+          "group": "inline"
+        },
+        {
+          "command": "orgos.tasks.assign",
+          "when": "view == orgos.tasksView && viewItem == task",
+          "group": "inline"
+        },
+        {
+          "command": "orgos.tasks.delete",
+          "when": "view == orgos.tasksView && viewItem == task",
+          "group": "inline"
+        },
+        {
+          "command": "orgos.tasks.attachContext",
+          "when": "view == orgos.tasksView && viewItem == task",
+          "group": "inline"
+        },
+        {
+          "command": "orgos.tasks.setStatus",
+          "when": "view == orgos.tasksView && viewItem == task"
+        },
+        {
+          "command": "orgos.tasks.assign",
+          "when": "view == orgos.tasksView && viewItem == task"
+        },
+        {
+          "command": "orgos.tasks.delete",
+          "when": "view == orgos.tasksView && viewItem == task"
+        },
+        {
+          "command": "orgos.tasks.attachContext",
+          "when": "view == orgos.tasksView && viewItem == task"
+        },
+        {
+          "command": "orgos.tasks.runSkill",
+          "when": "view == orgos.tasksView && viewItem == task"
+        },
+        {
+          "command": "orgos.skills.toggle",
+          "when": "view == orgos.skillsView && viewItem == skill",
+          "group": "inline"
+        },
+        {
+          "command": "orgos.skills.toggle",
+          "when": "view == orgos.skillsView && viewItem == skill"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.3.3"
+  }
+}
